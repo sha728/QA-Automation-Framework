@@ -104,6 +104,10 @@ def place_order():
     required_fields = {"username", "item", "quantity"}
     if not data or not required_fields.issubset(data):
         return jsonify({"error": "Invalid payload"}), 400
+        # Quantity validation (FIX for defect)
+    if data["quantity"] <= 0:
+        return jsonify({"error": "Invalid quantity"}), 400
+
 
     conn = get_db_connection()
     cursor = conn.cursor()
